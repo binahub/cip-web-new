@@ -61,7 +61,9 @@ export default function ServicePickCards({
               <div className="space-y-1 px-3 py-3">
                 <p className="text-sm font-bold text-white">{item.mainService.name}</p>
                 <p className="text-xs text-text-secondary">
-                  از {formatPrice(item.minPrice.price)} ريال
+                  {item.minPrice?.price != null
+                    ? `از ${formatPrice(item.minPrice.price)} ريال`
+                    : "قیمت اعلام نشده"}
                 </p>
               </div>
             </button>

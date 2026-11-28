@@ -46,7 +46,8 @@ export interface MainServiceImage {
 
 export interface ActiveMainServiceSummaryItem {
   mainService: MainService;
-  minPrice: MinPrice;
+  /** Null when the service has no priced adult/default row yet. */
+  minPrice: MinPrice | null;
   mainImage: MainServiceImage | null;
 }
 

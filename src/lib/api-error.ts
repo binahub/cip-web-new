@@ -61,7 +61,12 @@ export function resolveNetworkErrorMessage(error: unknown): string | null {
   if (code === "ERR_NETWORK" || code === "ERR_CONNECTION_REFUSED") {
     return API_ERROR_MESSAGES.connectionRefused;
   }
-  if (!("response" in error) || error.response == null) {
+
+  // Only axios-shaped failures without a response count as network errors.
+  // Plain TypeError / Error must not become "خطا در ارتباط با سرور".
+  const isAxiosLike =
+    error.isAxiosError === true || "config" in error || "request" in error;
+  if (isAxiosLike && (!("response" in error) || error.response == null)) {
     return API_ERROR_MESSAGES.network;
   }
   return null;

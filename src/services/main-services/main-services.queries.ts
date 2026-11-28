@@ -34,7 +34,7 @@ export function mapActiveSummaryToServiceCards(
     .map((item) => ({
       id: item.mainService.id,
       title: item.mainService.name,
-      price: formatPrice(item.minPrice.price),
+      price: item.minPrice?.price != null ? formatPrice(item.minPrice.price) : "—",
       imageUrl: resolveImageUrl(item),
       isMainService: item.mainService.isMainService,
       // imagePosition stays undefined so ServiceCard uses its design default
